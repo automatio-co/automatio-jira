@@ -18,6 +18,11 @@ test('only web addresses become links, and markup stays text', () => {
   assert.ok(json.includes('"href":"https://example.com/b"'));
 });
 
+test('the tags and names of Jira in an answer stay plain words', () => {
+  const answer = '{{issue.key}} {panel}x{panel} [~accountid:1] @anna';
+  assert.deepEqual(toAdf(answer).content, [{ type: 'paragraph', content: [{ type: 'text', text: answer }] }]);
+});
+
 test('a long or odd text does not hang the reader', () => {
   const start = Date.now();
   for (const piece of ['*', '**a', '[', '`', '| ', '- ', '#']) toAdf(piece.repeat(20_000));
