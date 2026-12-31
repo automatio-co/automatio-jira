@@ -16,7 +16,7 @@ export function fakeAutomatio() {
   api.refuse = (status, error, remedy) => reply(status, { error, ...(remedy && { remedy }) });
   api.fetch = async (address, { method, headers, body }) => {
     const url = new URL(address);
-    if (url.origin !== 'https://automatio.ai') throw new Error(`Egress to ${url.origin}`);
+    if (url.origin !== 'https://api.automatio.ai') throw new Error(`Egress to ${url.origin}`);
     const path = url.pathname.replace('/api/v1', '');
     const input = body && JSON.parse(body);
     api.calls.push({ method, path, input });

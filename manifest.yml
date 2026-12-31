@@ -66,7 +66,7 @@ permissions:
         - remote: automatio
 remotes:
   - key: automatio
-    baseUrl: https://automatio.ai
+    baseUrl: https://api.automatio.ai
     # The words of a task and its result are kept in the person's own Automatio account.
     operations:
       - storage

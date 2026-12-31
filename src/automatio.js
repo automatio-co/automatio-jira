@@ -1,5 +1,6 @@
 /** The Automatio API: https://automatio.ai/api-docs */
-const BASE = 'https://automatio.ai/api/v1';
+/** This address goes straight to our servers and meets Atlassian's server rules (P-384 certificate, no TLS 1.0 or 1.1). */
+const BASE = 'https://api.automatio.ai/api/v1';
 
 /** Forge ends a call from the panel after 25 seconds; this leaves time to write down what happened. */
 const TIMEOUT_MS = 15_000;
